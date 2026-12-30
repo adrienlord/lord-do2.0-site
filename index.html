@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>window.LORD_CONFIG={url:"https://ejwiidlimhyumkpwauvf.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVqd2lpZGxpbWh5dW1rcHdhdXZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDAwNDYsImV4cCI6MjExMjY3NjA0Nn0.Y4LcHHEwJ0g435wvoOcstTZYBueMInKbm_p-Ka-rmmc",admin:"adriencheli21@gmail.com"};</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono&display=swap">
 <script>try{if(localStorage.getItem("ld_theme")==="light")document.documentElement.classList.add("lt")}catch(e){}</script>
 <style>
 :root{--bg:#080810;--card:#12102a;--p:#7900ff;--b:#176bff;--t:#fff;--m:#a9a6c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -137,6 +137,34 @@ html.lt input,html.lt select,html.lt textarea{background:#fff;color:var(--t);bor
 html.lt .box a:not(.btn){color:#6a00d9}
 .li:has([data-a="subup"]){flex-wrap:wrap}
 .li:has([data-a="subup"]) .la{width:100%;justify-content:flex-end}
+/* ===== Étape 1 : identité visuelle et mobile (bloc retirable) ===== */
+:root{--p:#8b2cff;--p2:#c084fc}
+html:not(.lt){--bg:#05040a;--card:#0e0b1a;--m:#aaa4c4}
+h1,h2,h3,.br,.at{font-family:"Chakra Petch","Space Grotesk",system-ui,sans-serif}
+html:not(.lt) body{background:radial-gradient(ellipse 90% 420px at 50% 0,#2a0a5c66,transparent) no-repeat,var(--bg)}
+html:not(.lt) nav{background:#05040af2;border-bottom-color:#8b2cff55}
+html:not(.lt) :is(.card,.cc,.ct,.pn,.box,.sc,.li){border-color:#8b2cff40;box-shadow:inset 0 1px #c084fc1f}
+:is(.card,.cc,.ct){transition:border-color .2s,box-shadow .2s,transform .2s}
+@media(hover:hover){:is(.card,.cc,.ct):hover{border-color:var(--p2);box-shadow:0 0 18px #8b2cff55;transform:translateY(-2px)}}
+.btn:not(.g,.r){background:linear-gradient(100deg,#6d14e8,#9d3bff)}
+:is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.card img{height:auto;aspect-ratio:16/9}
+img{max-width:100%}
+@media(max-width:720px){
+main{overflow-wrap:anywhere}
+input,select,textarea,.ns input,.fp select,.fp input{font-size:16px}
+.chip,.fan-t{min-height:40px}
+}
+/* ===== Étapes 2 à 6 ===== */
+.hero2{min-height:250px;align-items:center;text-align:center;justify-content:center}.hero2 .h1s{font-size:clamp(34px,11vw,72px);line-height:1.05;margin:0}
+.nb{border:1px solid #8b2cff66}
+.mw{min-width:0}.cpy{width:100%;min-height:40px;margin-top:6px;border-radius:10px;border:1px solid #8b2cff66;background:#8b2cff1f;color:inherit;font:inherit;font-size:13px;cursor:pointer}.cpy:active{transform:scale(.97)}
+.th{border:1px solid #8b2cff40}
+.cpf{text-align:center}.cpf .ph2{flex-direction:column;justify-content:center}.cpf .av{border:3px solid var(--p2);box-shadow:0 0 22px #8b2cff77}
+.ct{min-height:108px;background-image:radial-gradient(circle at 50% 0,#8b2cff40,transparent 70%)}.ci2{font-size:30px}
+.box:has(#q_ct){max-width:620px;margin-inline:auto;padding:22px 18px;border-color:#8b2cff66}.box:has(#q_ct) label{display:block;margin-top:8px}.box:has(#q_ct) .btn{width:100%;margin:6px 0}
+#q_msg:not(:empty){padding:12px;border-radius:12px;border:1px solid #8b2cff;background:#8b2cff22;text-align:center}
+main.adm .sc{border-top:2px solid var(--p)}main.adm .bar{height:10px}
 </style></head><body>
 <nav id="nav"></nav><main id="app"></main><footer id="ft"></footer>
 <script>
@@ -339,9 +367,9 @@ window.addEventListener("beforeunload",e=>{if(FD){e.preventDefault();e.returnVal
 function addVisit(){if(!admin)addView("_site")}
 /* ---- catalogue ---- */
 const avatar=(c,s)=>c.image?`<img class="av" style="width:${s}px;height:${s}px" src="${esc(c.image)}" alt="">`:`<span class="av" style="width:${s}px;height:${s}px">🧑‍🎤</span>`;
-const mapCard=m=>{const c=cre(m.creator),v=views()[m.id],p=pl(m);return `<a class="tl" href="#map-${m.id}"><div class="th">${img(m.image)}${p?`<span class="b1">👥 ${esc(p)}</span>`:""}${v?`<span class="b2">👁 ${v}</span>`:""}</div><div class="tn">${esc(m.name)}</div>${m.code?`<div class="tc">${esc(m.code)}</div>`:""}<div class="ts">${c?esc(c.name):""}${c&&m.cat?" · ":""}${esc(m.cat||"")}</div>${m.status?`<div class="ts">${esc(m.status)}</div>`:""}</a>`};
+const mapCard=m=>{const c=cre(m.creator),v=views()[m.id],p=pl(m);return `<div class="mw"><a class="tl" href="#map-${m.id}"><div class="th">${img(m.image)}${p?`<span class="b1">👥 ${esc(p)}</span>`:""}${v?`<span class="b2">👁 ${v}</span>`:""}</div><div class="tn">${esc(m.name)}</div>${m.code?`<div class="tc">${esc(m.code)}</div>`:""}<div class="ts">${c?esc(c.name):""}${c&&m.cat?" · ":""}${esc(m.cat||"")}</div>${m.status?`<div class="ts">${esc(m.status)}</div>`:""}</a>${m.code?`<button type="button" class="cpy" data-a="copy" data-v="${esc(m.code)}">Copier le code</button>`:""}</div>`};
 const credCard=c=>{const n=mapsOf(c.id).length;return `<a class="cc" href="#createur-${c.id}"><div class="cb">${c.banner?`<img src="${esc(c.banner)}" alt="">`:""}</div><div class="ca">${avatar(c,56)}</div><b class="cnm">${esc(c.name)}</b><span class="tag sm">${esc(cut(c.status,22))}</span><span class="m sm">${n} map${n>1?"s":""}</span><span class="cv">Voir son profil →</span></a>`};
-const catT=c=>`<a class="ct" href="#cat-${c.id}"><span class="ci2">${esc(c.icon||"🗂️")}</span><span class="cn">${esc(c.name)}</span></a>`;
+const catT=c=>`<a class="ct" href="#cat-${c.id}"><span class="ci2">${esc(c.icon||"🗂️")}</span><span class="cn">${esc(c.name)}</span><span class="m sm">${mapsIn(c.name).length} map${mapsIn(c.name).length>1?"s":""}</span></a>`;
 function credRes(){const q=CQ.trim().toLowerCase(),L=actC().filter(c=>(!q||String(c.name).toLowerCase().includes(q))&&(!CF||c.status===CF));return `<div class="cgrid">${L.map(credCard).join("")||empty("")}</div>`}
 function searchRes(){const vw=views(),q=QT.trim().toLowerCase(),now=Date.now(),dt=m=>m.date?Date.parse(m.date):(m._ts||0),u=m=>m.upd?Date.parse(m.upd):0,hasV=Object.keys(vw).some(k=>k!=="_site"&&vw[k]);
  let L=pub().filter(m=>{const c=cre(m.creator);if(q&&![m.name,m.code,c&&c.name,m.cat,(catOf(m.cat)||{}).en,m.sub,m.tags,m.feats].join(" ").toLowerCase().includes(q))return false;if(QG&&m.cat!==QG)return false;if(QS&&m.sub!==QS)return false;if(QC&&m.creator!==QC)return false;if(QTG&&!spl(m.tags).includes(QTG))return false;if(QF&&!spl(m.feats).includes(QF))return false;if(QP){const[a,b]=parseP(m),n=+QP;if((a||b)&&!((a||1)<=n&&n<=(b||999)))return false}return true});
@@ -361,7 +389,7 @@ V.home=()=>{const M=pub(),vw=views(),st=Object.assign({maps:1,creators:1,cats:1,
  const sec=(e,t,l,a,f,car)=>a.length?`<div class="sh"><div>${e?`<span class="eb">${e}</span>`:""}<h2>${t}</h2></div><a href="${l}">Voir tout →</a></div>${car?'<div class="carw">':""}<div class="hg${car?" car":""}">${a.map((x,i)=>`<div class="hx${i>2?" mx":""}">${f(x)}</div>`).join("")}</div>${car?'<button class="cab cp" data-a="carp" aria-label="Précédent">‹</button><button class="cab cn2" data-a="carn" aria-label="Suivant">›</button></div>':""}`:"",
  sec2=(e,t,l,a)=>a.length?`<div class="sh"><div><span class="eb">${e}</span><h2>${t}</h2></div><a href="${l}">Voir tout →</a></div><div class="grid">${a.join("")}</div>`:"",
  tiles=[st.maps?[M.length,"Maps"]:0,st.creators?[actC().length,"Créateurs"]:0,st.cats?[S.cats.length,"Catégories"]:0,st.views&&tv?[tv,"Vues"]:0,st.visits&&vw._site?[vw._site,"Visites"]:0].filter(Boolean);
- return `<div class="hero2" ${hb()}><h1 class="h1s">LORD<span class="u">_DO</span></h1><p>${esc(sm("tag","Créateur de maps Fortnite Creative & UEFN"))}</p></div><div class="nb3"><a class="nb on" href="#maps"><span>🗺️</span>Maps</a><a class="nb" href="#createurs"><span>👥</span>Créateurs</a><a class="nb" href="#collabs"><span>🤝</span>Collaborer</a></div>${sec("","Maps à la une","#maps",A,mapCard,1)}${M.length?"":`<div class="sh"><div><h2>Maps</h2></div></div>${empty("")}`}${sec("","Catégories","#cats",CT,catT)}${CR.length?sec("","Nos créateurs","#createurs",CR,credCard,1).replace('<div class="carw">',fanHtml(CR.map(c=>({name:c.name,image:c.image,href:"#createur-"+c.id})),"home")+'<div class="carw">'):""}${sec("Nouveautés","Nouvelles maps","#maps",N,mapCard)}${sec("Tendance","Maps populaires","#maps",P,mapCard)}${sec("À jour","Récemment mises à jour","#maps",U,mapCard)}${sec("En préparation","Prochaines créations","#futurs",[...S.projects].sort((a,b)=>(b._ts||0)-(a._ts||0)).slice(0,6),projCard,1)}${sec2("Collaborations","Collabs en cours","#collabs",S.collabs.filter(c=>c.status!=="terminée").slice(0,3).map(colCard))}${sec2("Actualités","Dernières actus","#actus",sorted(S.news,"date").slice(0,3).map(newsCard))}${tiles.length?`<div class="s4">${tiles.map(([n,l])=>`<div class="sc"><span class="n">${n}</span><span class="m">${l}</span></div>`).join("")}</div>`:""}${sm("about","")?`<div class="box"><span class="eb">Qui suis-je</span><h2 class="t">Mon <span class="u">univers</span></h2><p style="white-space:pre-wrap">${esc(sm("about"))}</p></div>`:""}<div class="cta"><h3>Envie de créer ensemble ?</h3><p>Créateur ou équipe, proposez votre idée de collaboration.</p><a class="btn" href="#collabs">Proposer une collaboration</a></div>`};
+ return `<div class="hero2" ${hb()}><h1 class="h1s">LORD<span class="u">_DO</span> WORLD</h1><p>${esc(sm("tag","Créateur de maps Fortnite Creative & UEFN"))}</p></div><div class="nb3"><a class="nb on" href="#maps"><span>🗺️</span>Maps</a><a class="nb" href="#createurs"><span>👥</span>Créateurs</a><a class="nb" href="#collabs"><span>🤝</span>Collaborer</a></div>${sec("","Maps à la une","#maps",A,mapCard,1)}${M.length?"":`<div class="sh"><div><h2>Maps</h2></div></div>${empty("")}`}${sec("","Catégories","#cats",CT,catT)}${CR.length?sec("","Nos créateurs","#createurs",CR,credCard,1).replace('<div class="carw">',fanHtml(CR.map(c=>({name:c.name,image:c.image,href:"#createur-"+c.id})),"home")+'<div class="carw">'):""}${sec("Nouveautés","Nouvelles maps","#maps",N,mapCard)}${sec("Tendance","Maps populaires","#maps",P,mapCard)}${sec("À jour","Récemment mises à jour","#maps",U,mapCard)}${sec("En préparation","Prochaines créations","#futurs",[...S.projects].sort((a,b)=>(b._ts||0)-(a._ts||0)).slice(0,6),projCard,1)}${sec2("Collaborations","Collabs en cours","#collabs",S.collabs.filter(c=>c.status!=="terminée").slice(0,3).map(colCard))}${sec2("Actualités","Dernières actus","#actus",sorted(S.news,"date").slice(0,3).map(newsCard))}${tiles.length?`<div class="s4">${tiles.map(([n,l])=>`<div class="sc"><span class="n">${n}</span><span class="m">${l}</span></div>`).join("")}</div>`:""}${sm("about","")?`<div class="box"><span class="eb">Qui suis-je</span><h2 class="t">Mon <span class="u">univers</span></h2><p style="white-space:pre-wrap">${esc(sm("about"))}</p></div>`:""}<div class="cta"><h3>Envie de créer ensemble ?</h3><p>Créateur ou équipe, proposez votre idée de collaboration.</p><a class="btn" href="#collabs">Proposer une collaboration</a></div>`};
 /* ---- administration : statistiques, accueil, réglages ---- */
 const stTile=(n,l)=>`<div class="sc"><span class="n">${n}</span><span class="m">${l}</span></div>`;
 function statsView(){const vw=views(),M=S.maps,tv=M.reduce((a,m)=>a+(vw[m.id]||0),0),top=[...M].filter(m=>vw[m.id]).sort((a,b)=>vw[b.id]-vw[a.id]).slice(0,5),cs=S.creators.map(c=>({c,n:M.filter(m=>m.creator===c.id).reduce((a,m)=>a+(vw[m.id]||0),0)})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,5),nm={maps:"Map",projects:"Projet",collabs:"Collab",news:"Actu",requests:"Demande",cats:"Catégorie",creators:"Créateur",subs:"Sous-cat."},A=[];Object.keys(nm).forEach(k=>S[k].forEach(x=>x._ts&&A.push({k,x})));A.sort((a,b)=>b.x._ts-a.x._ts);
@@ -412,6 +440,7 @@ const fanHtml=(L,key)=>{L=L.slice(0,6);if(L.length<2)return "";const n=L.length,
 function fanInit(){document.querySelectorAll(".fan").forEach(f=>{if(f.dataset.fi)return;f.dataset.fi="1";const key=location.hash+"|"+f.dataset.k;if(!anim()||fanSeen.has(key)){f.classList.add("open");return}if(!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){fanSeen.add(key);setTimeout(()=>f.classList.add("open"),250);io.disconnect()}},{threshold:.6});io.observe(f)})}
 H3.fan=b=>{const f=b.closest(".fan"),o=f.classList.toggle("open");b.setAttribute("aria-expanded",o)};
 document.addEventListener("click",e=>{const fv=e.target.closest&&e.target.closest(".fv");if(!fv)return;const f=fv.closest(".fan");if(f&&!f.classList.contains("open")&&!(window.matchMedia&&matchMedia("(hover:hover)").matches)){e.preventDefault();e.stopImmediatePropagation();f.classList.add("open")}},true);
+const _vp=V.createur;V.createur=id=>{const h=_vp(id),c=cre(id);if(!c||c.active==="non")return h;const n=String(c.name).trim().toLowerCase(),L=S.collabs.filter(x=>[x.partner,x.epic,x.name].some(v=>String(v||"").trim().toLowerCase()===n));return L.length?h+`<h2 class="t">Collaborations</h2><div class="grid">${L.map(colCard).join("")}</div>`:h};
 const _vcr=V.createurs;V.createurs=()=>_vcr().replace('<h2 class="t">Les créateurs LORD_DO</h2>','<h2 class="t">Les créateurs LORD_DO</h2>'+fanHtml(actC().map(c=>({name:c.name,image:c.image,href:"#createur-"+c.id})),"cr"));
 const _vco=V.collabs;V.collabs=()=>_vco().replace('<h2 class="t">Collabs créateurs</h2>','<h2 class="t">Collabs créateurs</h2>'+fanHtml(S.collabs.filter(c=>c.type!=="map").map(c=>({name:c.name,image:c.image,href:"#collab-"+c.id})),"co"));
 /* 9 : carrousels avec profondeur (téléphone) */
